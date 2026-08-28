@@ -49,8 +49,6 @@ npm install
 npm run dev
 ```
 
-Open `https://gaminlib.vercel.app/` in your browser.
-
 ### Build for production
 
 ```bash
