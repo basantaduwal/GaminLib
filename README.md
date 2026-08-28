@@ -104,6 +104,3 @@ This project uses Zustand for client-side state management.
 - `eslint` ^9
 - `eslint-config-next` 16.2.1
 
-## License
-
-This project is currently unlicensed. Add a license file if you want to open-source it.
