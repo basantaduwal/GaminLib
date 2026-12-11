@@ -1,5 +1,4 @@
 "use client";
-import React from "react";
 import { useGameStore } from "@/app/Store/gameStore";
 
 const ShortInfo = () => {

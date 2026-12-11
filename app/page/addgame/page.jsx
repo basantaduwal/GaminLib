@@ -1,29 +1,15 @@
 'use client'
 
-import React, { useState } from 'react'
+import { useState } from 'react'
 import { useGameStore } from '@/app/Store/gameStore'
-
-interface FormData {
-  title: string
-  year: string
-  genre: string
-  platform: string
-  state: string
-  description: string
-  imageUrl: string
-}
-
-interface FormErrors {
-  [key: string]: string
-}
 
 const AddGame = () => {
   const { games, setGames } = useGameStore()
-  const [previewImage, setPreviewImage] = useState<string | null>(null)
-  const [errors, setErrors] = useState<FormErrors>({})
+  const [previewImage, setPreviewImage] = useState(null)
+  const [errors, setErrors] = useState({})
   const [successMessage, setSuccessMessage] = useState('')
-  
-  const [formData, setFormData] = useState<FormData>({
+
+  const [formData, setFormData] = useState({
     title: '',
     year: new Date().getFullYear().toString(),
     genre: '',
@@ -33,20 +19,20 @@ const AddGame = () => {
     imageUrl: ''
   })
 
-  const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleImageUpload = (e) => {
     const file = e.target.files?.[0]
     if (file) {
       const reader = new FileReader()
       reader.onloadend = () => {
-        setPreviewImage(reader.result as string)
-        setFormData(prev => ({...prev, imageUrl: reader.result as string}))
+        setPreviewImage(reader.result)
+        setFormData(prev => ({...prev, imageUrl: reader.result}))
       }
       reader.readAsDataURL(file)
     }
   }
 
-  const validateForm = (): boolean => {
-    const newErrors: FormErrors = {}
+  const validateForm = () => {
+    const newErrors = {}
 
     if (!formData.title.trim()) {
       newErrors.title = 'Title is required'
@@ -74,7 +60,7 @@ const AddGame = () => {
     return Object.keys(newErrors).length === 0
   }
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
+  const handleInputChange = (e) => {
     const { name, value } = e.target
     setFormData(prev => ({...prev, [name]: value}))
     if (errors[name]) {
@@ -82,9 +68,9 @@ const AddGame = () => {
     }
   }
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (e) => {
     e.preventDefault()
-    
+
     if (!validateForm()) return
 
     const newGame = {
@@ -92,15 +78,14 @@ const AddGame = () => {
       title: formData.title,
       description: formData.description,
       genre: formData.genre,
-      state: formData.state as 'completed' | 'playing' | 'new',
+      state: formData.state,
       releaseDate: `${formData.year}-01-01`,
       imageUrl: previewImage || '/games/default.jpg'
     }
 
     setGames([...games, newGame])
     setSuccessMessage('Game added successfully!')
-    
-    // Reset form
+
     setFormData({
       title: '',
       year: new Date().getFullYear().toString(),
@@ -133,7 +118,7 @@ const AddGame = () => {
     <div className='bg-[#05050F] w-full min-h-screen pt-25 pb-10'>
       <div className='max-w-4xl mx-auto px-6'>
         <h1 className='text-4xl font-bold font-[Orbitron] text-white/80 mb-8'>Import Your Uniqueverse</h1>
-        
+
         {successMessage && (
           <div className='mb-6 p-4 bg-lime-500/20 border border-lime-500 text-lime-300 rounded'>
             {successMessage}
@@ -141,12 +126,10 @@ const AddGame = () => {
         )}
 
         <form className='flex flex-col font-[JetMono] gap-6 text-white' onSubmit={handleSubmit}>
-          
           {/* Cover Image Selector */}
           <div>
             <label className='text-cyan-400 text-sm mb-3 block'>COVER ICON</label>
             <div className='flex gap-4 items-start'>
-              {/* Preview */}
               <div className='w-24 h-24 border-2 border-slate-700 rounded-lg flex items-center justify-center bg-slate-900 flex-shrink-0'>
                 {previewImage ? (
                   <img src={previewImage} alt='preview' className='w-full h-full object-cover rounded-lg' />
@@ -155,13 +138,10 @@ const AddGame = () => {
                 )}
               </div>
 
-              {/* Icon Grid */}
               <div className='flex-1'>
-               
-                {/* Upload */}
                 <label className='inline-flex items-center px-4 py-2 border border-slate-700 rounded cursor-pointer hover:border-cyan-400 transition'>
                   <span className='text-sm'>Upload Image</span>
-                  <input 
+                  <input
                     type='file'
                     accept='image/*'
                     onChange={handleImageUpload}
@@ -176,12 +156,12 @@ const AddGame = () => {
           <div className='grid grid-cols-2 gap-6'>
             <div>
               <label className='text-cyan-400 text-sm mb-2 block'>TITLE <span className='text-red-500'>*</span></label>
-              <input 
+              <input
                 type='text'
                 name='title'
                 value={formData.title}
                 onChange={handleInputChange}
-                placeholder='Game title...' 
+                placeholder='Game title...'
                 className={`w-full bg-slate-900 border text-white p-3 rounded focus:outline-none transition ${
                   errors.title ? 'border-red-500 focus:border-red-500' : 'border-slate-700 focus:border-cyan-400'
                 }`}
@@ -190,7 +170,7 @@ const AddGame = () => {
             </div>
             <div>
               <label className='text-cyan-400 text-sm mb-2 block'>YEAR</label>
-              <input 
+              <input
                 type='text'
                 name='year'
                 value={formData.year}
@@ -208,7 +188,7 @@ const AddGame = () => {
           <div className='grid grid-cols-2 gap-6'>
             <div>
               <label className='text-cyan-400 text-sm mb-2 block'>GENRE</label>
-              <select 
+              <select
                 name='genre'
                 value={formData.genre}
                 onChange={handleInputChange}
@@ -225,7 +205,7 @@ const AddGame = () => {
             </div>
             <div>
               <label className='text-cyan-400 text-sm mb-2 block'>PLATFORM</label>
-              <select 
+              <select
                 name='platform'
                 value={formData.platform}
                 onChange={handleInputChange}
@@ -240,10 +220,11 @@ const AddGame = () => {
               {errors.platform && <p className='text-red-400 text-xs mt-1'>{errors.platform}</p>}
             </div>
           </div>
+
           {/* Status */}
           <div>
             <label className='text-cyan-400 text-sm mb-2 block'>STATUS</label>
-            <select 
+            <select
               name='state'
               value={formData.state}
               onChange={handleInputChange}
@@ -257,11 +238,11 @@ const AddGame = () => {
           {/* Description */}
           <div>
             <label className='text-cyan-400 text-sm mb-2 block'>DESCRIPTION</label>
-            <textarea 
+            <textarea
               name='description'
               value={formData.description}
               onChange={handleInputChange}
-              placeholder='Brief description...' 
+              placeholder='Brief description...'
               className={`w-full bg-slate-900 border text-white p-3 rounded min-h-32 focus:outline-none resize-none transition ${
                 errors.description ? 'border-red-500 focus:border-red-500' : 'border-slate-700 focus:border-cyan-400'
               }`}

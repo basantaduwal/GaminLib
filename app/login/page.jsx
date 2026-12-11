@@ -1,5 +1,3 @@
-import React from "react"
-
 const LoginPage = () => {
   return (
     <main className="min-h-screen flex items-center justify-center bg-slate-900 text-slate-100 px-4">

@@ -2,12 +2,11 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import React from 'react'
 
 const Navbar = () => {
   const pathname = usePathname()
 
-  const isActive = (href: string) => pathname === href
+  const isActive = (href) => pathname === href
 
   return (
     <nav className='fixed top-0 left-0 right-0 w-full py-5 bg-black/50 border-b-2 border-cyan-500/50 flex items-center justify-between px-8 z-50'>

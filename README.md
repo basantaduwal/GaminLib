@@ -1,88 +1,60 @@
 # GaminLib
 
-GaminLib is a Next.js app for managing a personal game library. It provides a dashboard, searchable library, game import page, and user navigation with Live state managed by Zustand.
+A game library tracker built with **Next.js** (App Router), **React**, **Tailwind CSS**, and **Zustand** to organize and track your video game collection.
 
 ## Features
 
-- Dashboard overview with collection metrics
-- Latest additions and genre breakdown
-- Remove games directly from dashboard or library pages
-- Search and filter games by genre and status
-- Add games through the Import Game page
-- Reusable navigation with active route highlighting
+- **Home**: Landing page with quick navigation and live collection stats (`Total`, `Completed`, `Playing`, `New`).
+- **Library** (`/page/library`): Searchable and filterable game collection by genre and play status, with the ability to remove games.
+- **Dashboard** (`/dashboard`): Overview of your collection, latest additions, genre breakdown, play state summary, and library management.
+- **Import Game** (`/page/addgame`): Form to add new games with cover image upload, title, release year, genre, platform, status, and description.
+- **Login** (`/login`): Placeholder login page UI.
 
-## Project Structure
+## Tech Stack
 
-- `app/layout.tsx` — root layout and site metadata
-- `app/page.tsx` — homepage with hero and summary sections
-- `app/dashboard/page.tsx` — dashboard page with collection overview
-- `app/page/library/page.tsx` — library page with search and filters
-- `app/page/addgame/page.tsx` — add/import game form page
-- `app/login/page.tsx` — placeholder login page
-- `app/components/common/Navbar.tsx` — app navigation bar
-- `app/Store/gameStore.ts` — Zustand game state store
-
-## Routes
-
-- `/` — Home
-- `/dashboard` — Dashboard overview
-- `/page/library` — Game library page
-- `/page/addgame` — Add game page
-- `/login` — Login placeholder
+- **Framework**: Next.js 16 (App Router)
+- **UI**: React 19, Tailwind CSS 4, Lucide React
+- **State Management**: Zustand
 
 ## Getting Started
 
-### Requirements
-
-- Node.js 20+ recommended
-- npm (installed with Node.js)
-
-### Install dependencies
+1. **Install dependencies**
 
 ```bash
 npm install
 ```
 
-### Run the development server
+2. **Run the development server**
 
 ```bash
 npm run dev
 ```
 
-### Build for production
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-```bash
-npm run build
-npm start
+## Available Scripts
+
+- `npm run dev` — Start the development server
+- `npm run build` — Create an optimized production build
+- `npm run start` — Start the production server
+- `npm run lint` — Run ESLint
+
+## Project Structure
+
+```text
+app/
+├── components/
+│   ├── common/Navbar.jsx
+│   └── Home/
+│       ├── Landing.jsx
+│       └── ShortInfo.jsx
+├── dashboard/page.jsx
+├── login/page.jsx
+├── page/
+│   ├── addgame/page.jsx
+│   └── library/page.jsx
+├── Store/gameStore.js
+├── globals.css
+├── layout.jsx
+└── page.jsx
 ```
-
-## Scripts
-
-- `npm run dev` — start the Next.js development server
-- `npm run build` — build the production app
-- `npm run start` — run the built app in production mode
-- `npm run lint` — run ESLint checks
-
-## State Management
-
-This project uses Zustand for client-side state management.
-
-- `useGameStore` keeps the game list and exposes methods to add or remove games.
-- The dashboard and library pages consume the same store so changes are reflected across the app.
-
-## Styling
-
-- Tailwind CSS is used via PostCSS
-- Global styles are defined in `app/globals.css`
-
-## Customization
-
-- Add new games to the initial store in `app/Store/gameStore.ts`
-- Update dashboard cards and library filters in their respective page components
-- Modify navigation links in `app/components/common/Navbar.tsx`
-
-## Deployment
-
-The project is deployed at:
-
-https://gaminlib.vercel.app/

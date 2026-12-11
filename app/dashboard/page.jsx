@@ -1,6 +1,6 @@
 "use client"
 
-import React, { useMemo } from "react"
+import { useMemo } from "react"
 import { useGameStore } from "@/app/Store/gameStore"
 
 const DashboardPage = () => {
@@ -12,7 +12,7 @@ const DashboardPage = () => {
   const newCount = games.filter(game => game.state === "new").length
 
   const genreCounts = useMemo(() => {
-    return games.reduce<Record<string, number>>((acc, game) => {
+    return games.reduce((acc, game) => {
       acc[game.genre] = (acc[game.genre] ?? 0) + 1
       return acc
     }, {})

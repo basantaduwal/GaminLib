@@ -1,23 +1,6 @@
 import { create } from 'zustand'
-import { persist } from 'zustand/middleware'
 
-interface Game {
-  id: number
-  title: string
-  description: string
-  genre: string
-  state: 'completed' | 'playing' | 'new'
-  releaseDate: string
-  imageUrl: string
-}
-
-interface GameState {
-  games: Game[]
-  setGames: (games: Game[]) => void
-  removeGame: (id: number) => void
-}
-
-const dummyGames: Game[] = [
+const dummyGames = [
   {
     id: 1,
     title: 'The Legend of Zelda: Breath of the Wild',
@@ -56,7 +39,7 @@ const dummyGames: Game[] = [
   },
   {
     id: 5,
-    title: 'Baldur\'s Gate 3',
+    title: "Baldur's Gate 3",
     description: 'A story-driven fantasy RPG',
     genre: 'RPG',
     state: 'playing',
@@ -65,7 +48,7 @@ const dummyGames: Game[] = [
   },
   {
     id: 6,
-    title: 'Dragon\'s Dogma 2',
+    title: "Dragon's Dogma 2",
     description: 'An action fantasy game',
     genre: 'Action',
     state: 'new',
@@ -74,10 +57,11 @@ const dummyGames: Game[] = [
   },
 ]
 
-export const useGameStore = create<GameState>((set)=>({
+export const useGameStore = create((set) => ({
   games: dummyGames,
-  setGames: (games: Game[]) => set({ games }),
-  removeGame: (id: number) => set(state => ({
-    games: state.games.filter(game => game.id !== id),
-  })),
+  setGames: (games) => set({ games }),
+  removeGame: (id) =>
+    set((state) => ({
+      games: state.games.filter((game) => game.id !== id),
+    })),
 }))
